@@ -5,11 +5,11 @@ let randomNumber = Math.floor(Math.random() * 10) + 1;
 let correctGuess = 1;
 
 let attempts = 0;
-let maxAttempts = 3;
+let maxAttempts = 5;
 
 function checkGuess() {
-   if (attempts >= maxAttempts) {
-        message.textContent = "Game Over! You have used all 3 attempts. The correct number was " + randomNumber;
+    if (attempts >= maxAttempts) {
+        message.textContent = "Game Over! You have used all 5 attempts. The correct number was " + randomNumber;
         return;
     }
 
@@ -19,15 +19,21 @@ function checkGuess() {
 
     if (guessInput === randomNumber) {
         message.textContent = "Congratulations! You guessed the correct number " +
-                              randomNumber + " in " + attempts + " attempt(s).";
-    } 
+            randomNumber ;
+
+        Swal.fire({
+            title: "Congratulations! You guessed the correct number!"+randomNumber,
+            text: "You clicked the button!",
+            icon: "success"
+        });
+    }
     else if (guessInput < randomNumber) {
         if (attempts == maxAttempts) {
             message.textContent = "Game Over! The correct number was " + randomNumber;
         } else {
             message.textContent = " Too low! Attempts left: " + (maxAttempts - attempts);
         }
-    } 
+    }
     else {
         if (attempts == maxAttempts) {
             message.textContent = "Game Over! The correct number was " + randomNumber;
